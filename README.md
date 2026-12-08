@@ -72,6 +72,8 @@ unset ROS_IP ROS_HOSTNAME
 ```bash
 # 从实际 Qt 控件生成全部七页截图，无需桌面显示或业务后台
 ./scripts/capture_ui.sh
+# ROS 安装在其他位置时，指定 Noetic 的 setup.bash
+# ROS_SETUP="/path/to/ROS Noetic/setup.bash" ./scripts/capture_ui.sh
 
 source /opt/ros/noetic/setup.bash
 source devel/setup.bash
@@ -81,6 +83,8 @@ catkin_make run_tests_autolabor_operator_gui -j2 -l2
 (cd build && QT_QPA_PLATFORM=offscreen ctest -R operator_sweep_panel --output-on-failure)
 catkin_test_results build/test_results
 ```
+
+可运行 `bash tests/test_capture_ui.sh` 检查截图启动脚本；该测试不需要 ROS 或 Qt。
 
 截图程序使用独立的无服务本机端点，并将清扫查询地址改成本机端点；不连接实车设备。截图中的离线提示是实际界面状态，地图与相机区域没有填入模拟实景。面板测试使用本机 TCP/ROS 模拟服务。
 
